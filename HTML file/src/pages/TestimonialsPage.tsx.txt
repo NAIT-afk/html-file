@@ -1,0 +1,228 @@
+import { Star, Quote } from 'lucide-react';
+
+const TestimonialsPage = () => {
+  const testimonials = [
+    {
+      name: 'Jennifer Matthews',
+      role: 'Homeowner',
+      project: 'Full Home Renovation',
+      image: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'Working with Luxe Interiors was an absolute dream. Sarah and her team transformed our dated home into a modern masterpiece. Their attention to detail and ability to understand our vision was remarkable. We couldn\'t be happier with the results!',
+      location: 'Manhattan, NY',
+    },
+    {
+      name: 'Robert Chen',
+      role: 'Business Owner',
+      project: 'Corporate Office Design',
+      image: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'The team at Luxe Interiors redesigned our entire office space and the transformation has been incredible. Employee satisfaction has increased significantly, and clients are always impressed when they visit. Worth every penny!',
+      location: 'Financial District, NY',
+    },
+    {
+      name: 'Amanda Rodriguez',
+      role: 'Homeowner',
+      project: 'Kitchen & Bathroom Remodel',
+      image: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'I was nervous about renovating our kitchen and bathrooms, but Luxe Interiors made the entire process stress-free. They stayed on budget, finished on time, and the quality of work exceeded our expectations. Highly recommend!',
+      location: 'Brooklyn, NY',
+    },
+    {
+      name: 'Michael Thompson',
+      role: 'Restaurant Owner',
+      project: 'Restaurant Interior Design',
+      image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'Our restaurant needed a complete refresh to compete in the modern market. Luxe Interiors created an ambiance that perfectly matches our brand. Customer feedback has been overwhelmingly positive, and we\'ve seen a 30% increase in reservations!',
+      location: 'SoHo, NY',
+    },
+    {
+      name: 'Lisa Anderson',
+      role: 'Homeowner',
+      project: 'Living Room Redesign',
+      image: 'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'I had a clear vision but didn\'t know how to execute it. The design team took my ideas and elevated them beyond what I imagined. The living room is now my favorite space in the house. Their expertise and creativity are unmatched.',
+      location: 'Upper West Side, NY',
+    },
+    {
+      name: 'David Kim',
+      role: 'Tech Startup Founder',
+      project: 'Office Space Planning',
+      image: 'https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'As a growing startup, we needed an office that could scale with us. Luxe Interiors designed a flexible space that looks amazing and functions perfectly. They understood our culture and created an environment that attracts top talent.',
+      location: 'Midtown, NY',
+    },
+    {
+      name: 'Sarah Williams',
+      role: 'Homeowner',
+      project: 'Bedroom & Study Design',
+      image: 'https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'From the initial consultation to the final reveal, every interaction was professional and pleasant. They listened to our needs, respected our budget, and delivered a beautiful space that we love waking up to every day.',
+      location: 'Greenwich Village, NY',
+    },
+    {
+      name: 'James Parker',
+      role: 'Property Developer',
+      project: 'Luxury Condo Staging',
+      image: 'https://images.pexels.com/photos/1212984/pexels-photo-1212984.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'I\'ve worked with many design firms over the years, but Luxe Interiors stands out. Their staging of our luxury condos helped us sell units 40% faster than comparable properties. They truly understand what buyers want.',
+      location: 'Tribeca, NY',
+    },
+    {
+      name: 'Emily Davis',
+      role: 'Boutique Owner',
+      project: 'Retail Store Design',
+      image: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400',
+      rating: 5,
+      text: 'My boutique needed a complete makeover to stand out in a competitive market. Luxe Interiors created a shopping experience that reflects my brand perfectly. Customers spend more time browsing, and sales have increased significantly!',
+      location: 'Chelsea, NY',
+    },
+  ];
+
+  const stats = [
+    { value: '98%', label: 'Client Satisfaction Rate' },
+    { value: '500+', label: 'Happy Clients' },
+    { value: '4.9/5', label: 'Average Rating' },
+    { value: '95%', label: 'Repeat & Referral Business' },
+  ];
+
+  return (
+    <div className="pt-20">
+      <section className="relative h-96 flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: 'url(https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1600)',
+          }}
+        >
+          <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+        </div>
+        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">Client Testimonials</h1>
+          <p className="text-xl text-gray-200">Real stories from satisfied clients</p>
+        </div>
+      </section>
+
+      <section className="py-20 bg-amber-600 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {stats.map((stat, index) => (
+              <div key={index}>
+                <div className="text-4xl md:text-5xl font-bold mb-2">{stat.value}</div>
+                <div className="text-amber-100">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Don't just take our word for it—hear from the clients who've experienced our exceptional service
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow">
+                <Quote className="w-10 h-10 text-amber-600 mb-4" />
+
+                <div className="flex gap-1 mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+
+                <p className="text-gray-600 mb-6 italic leading-relaxed">"{testimonial.text}"</p>
+
+                <div className="flex items-center gap-4 pt-6 border-t border-gray-100">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    className="w-14 h-14 rounded-full object-cover"
+                  />
+                  <div>
+                    <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
+                    <p className="text-sm text-gray-600">{testimonial.role}</p>
+                    <p className="text-xs text-amber-600">{testimonial.project}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-2xl p-12 text-white text-center">
+            <h2 className="text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
+            <p className="text-xl text-gray-300 mb-8">
+              Join hundreds of satisfied clients who've transformed their spaces with Luxe Interiors
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#contact"
+                className="px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg transition-colors"
+              >
+                Get Your Free Consultation
+              </a>
+              <a
+                href="#portfolio"
+                className="px-8 py-4 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-lg transition-colors"
+              >
+                View Our Work
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Awards & Recognition</h2>
+            <p className="text-xl text-gray-600">Honored to be recognized by industry leaders</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+              <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Star className="w-10 h-10 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Best Interior Design Firm</h3>
+              <p className="text-gray-600">NYC Design Awards 2024</p>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+              <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Star className="w-10 h-10 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Excellence in Residential Design</h3>
+              <p className="text-gray-600">National Design Institute 2023</p>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+              <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Star className="w-10 h-10 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Top Commercial Interior Designer</h3>
+              <p className="text-gray-600">Business Interior Magazine 2024</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default TestimonialsPage;

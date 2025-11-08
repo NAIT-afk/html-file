@@ -1,0 +1,271 @@
+import { Home, Building2, Palette, Ruler, Lightbulb, Sofa, CheckCircle } from 'lucide-react';
+
+const ServicesPage = () => {
+  const services = [
+    {
+      icon: Home,
+      title: 'Residential Design',
+      description: 'Complete home design services from single rooms to full-home renovations',
+      features: [
+        'Living room and bedroom design',
+        'Kitchen and bathroom remodeling',
+        'Custom furniture selection',
+        'Color consultation and material selection',
+        'Lighting design and installation',
+      ],
+    },
+    {
+      icon: Building2,
+      title: 'Commercial Design',
+      description: 'Professional spaces that reflect your brand and enhance productivity',
+      features: [
+        'Office space planning and design',
+        'Retail store layouts',
+        'Restaurant and hospitality design',
+        'Reception and common areas',
+        'Brand integration throughout space',
+      ],
+    },
+    {
+      icon: Palette,
+      title: 'Color Consultation',
+      description: 'Expert guidance on color schemes that transform your space',
+      features: [
+        'Comprehensive color palette development',
+        'Paint and finish selection',
+        'Accent and complementary colors',
+        'Mood and atmosphere creation',
+        'Seasonal color adaptations',
+      ],
+    },
+    {
+      icon: Ruler,
+      title: 'Space Planning',
+      description: 'Maximize functionality and flow with strategic layout design',
+      features: [
+        'Floor plan optimization',
+        'Traffic flow analysis',
+        'Furniture placement strategies',
+        'Multi-functional space solutions',
+        'Storage optimization',
+      ],
+    },
+    {
+      icon: Lightbulb,
+      title: 'Lighting Design',
+      description: 'Illuminate your space with layered lighting solutions',
+      features: [
+        'Ambient, task, and accent lighting',
+        'Natural light optimization',
+        'Smart lighting integration',
+        'Energy-efficient solutions',
+        'Custom fixture selection',
+      ],
+    },
+    {
+      icon: Sofa,
+      title: 'Furniture & Decor',
+      description: 'Curated selection of furniture and accessories',
+      features: [
+        'Custom furniture design',
+        'Art and accessory curation',
+        'Textile and upholstery selection',
+        'Window treatment design',
+        'Vendor sourcing and procurement',
+      ],
+    },
+  ];
+
+  const process = [
+    {
+      step: '01',
+      title: 'Initial Consultation',
+      description: 'We meet to discuss your vision, budget, timeline, and specific needs for your space.',
+    },
+    {
+      step: '02',
+      title: 'Concept Development',
+      description: 'Our team creates initial design concepts, mood boards, and 3D visualizations.',
+    },
+    {
+      step: '03',
+      title: 'Design Refinement',
+      description: 'We collaborate with you to refine the design, selecting materials, colors, and furnishings.',
+    },
+    {
+      step: '04',
+      title: 'Project Implementation',
+      description: 'We coordinate with contractors and vendors to bring your design to life.',
+    },
+    {
+      step: '05',
+      title: 'Final Styling',
+      description: 'We add finishing touches with accessories, art, and styling to complete the transformation.',
+    },
+  ];
+
+  return (
+    <div className="pt-20">
+      <section className="relative h-96 flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: 'url(https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1600)',
+          }}
+        >
+          <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+        </div>
+        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">Our Services</h1>
+          <p className="text-xl text-gray-200">Comprehensive design solutions tailored to your needs</p>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">What We Offer</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              From concept to completion, we provide full-service interior design solutions for residential and
+              commercial spaces
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow"
+                >
+                  <div className="w-16 h-16 bg-amber-100 rounded-lg flex items-center justify-center mb-6">
+                    <Icon className="w-8 h-8 text-amber-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{service.title}</h3>
+                  <p className="text-gray-600 mb-6">{service.description}</p>
+                  <ul className="space-y-3">
+                    {service.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-start gap-2 text-sm text-gray-600">
+                        <CheckCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Process</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              A streamlined approach that ensures your project runs smoothly from start to finish
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-amber-200 -translate-y-1/2"></div>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+              {process.map((item, index) => (
+                <div key={index} className="relative">
+                  <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow relative z-10">
+                    <div className="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4 mx-auto">
+                      {item.step}
+                    </div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">{item.title}</h3>
+                    <p className="text-sm text-gray-600 text-center">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-amber-600 to-amber-700 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+              <div className="p-12 text-white">
+                <h2 className="text-4xl font-bold mb-6">Why Choose Luxe Interiors?</h2>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">15+ Years of Excellence</h3>
+                      <p className="text-amber-50">Proven track record with over 1,000 successful projects</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">Personalized Approach</h3>
+                      <p className="text-amber-50">Every design is uniquely tailored to your style and needs</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">Full-Service Solutions</h3>
+                      <p className="text-amber-50">From concept to installation, we handle everything</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">Award-Winning Design</h3>
+                      <p className="text-amber-50">Recognized excellence in both residential and commercial design</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-6 h-6 flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold text-lg mb-1">Transparent Pricing</h3>
+                      <p className="text-amber-50">Clear quotes with no hidden fees or surprises</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div
+                className="hidden lg:block bg-cover bg-center"
+                style={{
+                  backgroundImage: 'url(https://images.pexels.com/photos/2227832/pexels-photo-2227832.jpeg?auto=compress&cs=tinysrgb&w=800)',
+                }}
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Ready to Get Started?</h2>
+          <p className="text-xl text-gray-600 mb-8">
+            Schedule a complimentary consultation to discuss your project
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="#contact"
+              className="px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg transition-colors"
+            >
+              Schedule Consultation
+            </a>
+            <a
+              href="#portfolio"
+              className="px-8 py-4 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-lg border-2 border-gray-300 transition-colors"
+            >
+              View Our Portfolio
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default ServicesPage;

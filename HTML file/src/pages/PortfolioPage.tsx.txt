@@ -1,0 +1,234 @@
+import { useState } from 'react';
+import { X } from 'lucide-react';
+
+const PortfolioPage = () => {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedProject, setSelectedProject] = useState<number | null>(null);
+
+  const categories = ['all', 'residential', 'commercial', 'kitchen', 'living', 'office'];
+
+  const projects = [
+    {
+      id: 1,
+      title: 'Modern Minimalist Living Room',
+      category: 'residential',
+      subcategory: 'living',
+      before: 'https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Transformed a cluttered living space into a serene, minimalist retreat with custom furniture and neutral tones.',
+      location: 'Manhattan, NY',
+      year: '2024',
+    },
+    {
+      id: 2,
+      title: 'Executive Office Suite',
+      category: 'commercial',
+      subcategory: 'office',
+      before: 'https://images.pexels.com/photos/2883049/pexels-photo-2883049.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/2227832/pexels-photo-2227832.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Created a sophisticated executive workspace that balances professionalism with comfort and functionality.',
+      location: 'Financial District, NY',
+      year: '2024',
+    },
+    {
+      id: 3,
+      title: 'Contemporary Kitchen Renovation',
+      category: 'residential',
+      subcategory: 'kitchen',
+      before: 'https://images.pexels.com/photos/1599791/pexels-photo-1599791.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Completely reimagined this kitchen with high-end appliances, custom cabinetry, and marble countertops.',
+      location: 'Brooklyn, NY',
+      year: '2023',
+    },
+    {
+      id: 4,
+      title: 'Luxury Penthouse',
+      category: 'residential',
+      subcategory: 'living',
+      before: 'https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Full renovation of a penthouse featuring floor-to-ceiling windows, custom lighting, and designer furnishings.',
+      location: 'Upper East Side, NY',
+      year: '2023',
+    },
+    {
+      id: 5,
+      title: 'Modern Office Space',
+      category: 'commercial',
+      subcategory: 'office',
+      before: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Open-plan office design promoting collaboration with dedicated quiet zones and modern amenities.',
+      location: 'Midtown, NY',
+      year: '2024',
+    },
+    {
+      id: 6,
+      title: 'Elegant Dining Room',
+      category: 'residential',
+      subcategory: 'living',
+      before: 'https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Sophisticated dining space with statement chandelier, custom table, and refined color palette.',
+      location: 'Greenwich Village, NY',
+      year: '2023',
+    },
+    {
+      id: 7,
+      title: 'Boutique Hotel Lobby',
+      category: 'commercial',
+      subcategory: 'office',
+      before: 'https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Luxurious hotel lobby design that creates an unforgettable first impression for guests.',
+      location: 'SoHo, NY',
+      year: '2024',
+    },
+    {
+      id: 8,
+      title: 'Chef\'s Kitchen',
+      category: 'residential',
+      subcategory: 'kitchen',
+      before: 'https://images.pexels.com/photos/1599791/pexels-photo-1599791.jpeg?auto=compress&cs=tinysrgb&w=800',
+      after: 'https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&w=800',
+      description: 'Professional-grade kitchen with custom storage solutions and premium finishes for a culinary enthusiast.',
+      location: 'Tribeca, NY',
+      year: '2023',
+    },
+  ];
+
+  const filteredProjects = selectedCategory === 'all'
+    ? projects
+    : projects.filter(p => p.category === selectedCategory || p.subcategory === selectedCategory);
+
+  const selectedProjectData = selectedProject !== null
+    ? projects.find(p => p.id === selectedProject)
+    : null;
+
+  return (
+    <div className="pt-20">
+      <section className="relative h-96 flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: 'url(https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1600)',
+          }}
+        >
+          <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+        </div>
+        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">Our Portfolio</h1>
+          <p className="text-xl text-gray-200">Explore our transformative design projects</p>
+        </div>
+      </section>
+
+      <section className="py-12 bg-white sticky top-20 z-40 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap gap-3 justify-center">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-6 py-2 rounded-full font-medium transition-all ${
+                  selectedCategory === category
+                    ? 'bg-amber-600 text-white shadow-lg'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {category.charAt(0).toUpperCase() + category.slice(1)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map((project) => (
+              <div
+                key={project.id}
+                onClick={() => setSelectedProject(project.id)}
+                className="group cursor-pointer bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all"
+              >
+                <div className="relative aspect-square overflow-hidden">
+                  <img
+                    src={project.after}
+                    alt={project.title}
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                      <p className="text-sm text-amber-400 mb-1">{project.category.toUpperCase()}</p>
+                      <h3 className="text-xl font-bold">{project.title}</h3>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
+                  <p className="text-gray-600 text-sm mb-4">{project.description}</p>
+                  <div className="flex justify-between text-sm text-gray-500">
+                    <span>{project.location}</span>
+                    <span>{project.year}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {selectedProjectData && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative bg-white rounded-lg max-w-6xl w-full my-8">
+            <button
+              onClick={() => setSelectedProject(null)}
+              className="absolute -top-12 right-0 p-2 text-white hover:text-amber-400 transition-colors"
+            >
+              <X size={32} />
+            </button>
+
+            <div className="p-8">
+              <div className="mb-6">
+                <p className="text-amber-600 font-semibold mb-2">{selectedProjectData.category.toUpperCase()}</p>
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">{selectedProjectData.title}</h2>
+                <div className="flex gap-6 text-gray-600">
+                  <span>{selectedProjectData.location}</span>
+                  <span>•</span>
+                  <span>{selectedProjectData.year}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Before</h3>
+                  <img
+                    src={selectedProjectData.before}
+                    alt="Before"
+                    className="w-full h-80 object-cover rounded-lg shadow-lg"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">After</h3>
+                  <img
+                    src={selectedProjectData.after}
+                    alt="After"
+                    className="w-full h-80 object-cover rounded-lg shadow-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">Project Details</h3>
+                <p className="text-gray-600 leading-relaxed">{selectedProjectData.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default PortfolioPage;
